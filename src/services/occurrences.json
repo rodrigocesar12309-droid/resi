@@ -1,0 +1,17 @@
+[
+  { "id": 1, "tipo": "buraco", "severidade": "alta", "lat": -8.0476, "lng": -34.8770, "endereco": "Av. Boa Viagem, 1200 - Boa Viagem", "descricao": "Buraco profundo na pista, risco de acidente.", "data": "2026-04-01" },
+  { "id": 2, "tipo": "sinalizacao", "severidade": "media", "lat": -8.0534, "lng": -34.8811, "endereco": "R. Setúbal, 450 - Boa Viagem", "descricao": "Placa de pare apagada, dificulta visibilidade noturna.", "data": "2026-04-02" },
+  { "id": 3, "tipo": "buraco", "severidade": "baixa", "lat": -8.0612, "lng": -34.8730, "endereco": "Av. Conselheiro Aguiar, 3400 - Boa Viagem", "descricao": "Pequeno buraco no acostamento.", "data": "2026-04-03" },
+  { "id": 4, "tipo": "alagamento", "severidade": "alta", "lat": -8.0700, "lng": -34.8950, "endereco": "R. Padre Carapuceiro, 777 - Boa Viagem", "descricao": "Via alaga completamente com chuva forte.", "data": "2026-04-04" },
+  { "id": 5, "tipo": "buraco", "severidade": "alta", "lat": -8.0550, "lng": -34.9100, "endereco": "Av. Caxangá, 500 - Iputinga", "descricao": "Buraco enorme, danos em veículos.", "data": "2026-04-05" },
+  { "id": 6, "tipo": "sinalizacao", "severidade": "baixa", "lat": -8.0630, "lng": -34.8700, "endereco": "R. Mário Melo, 120 - Santo Antônio", "descricao": "Sinalização de velocidade apagada.", "data": "2026-04-06" },
+  { "id": 7, "tipo": "calcada", "severidade": "media", "lat": -8.0480, "lng": -34.8760, "endereco": "R. Ernesto de Paula Santos, 200 - Boa Viagem", "descricao": "Calçada quebrada, risco a pedestres.", "data": "2026-04-07" },
+  { "id": 8, "tipo": "alagamento", "severidade": "media", "lat": -8.0900, "lng": -34.9200, "endereco": "Av. Norte, 1000 - Água Fria", "descricao": "Bueiro entupido causa alagamento.", "data": "2026-04-08" },
+  { "id": 9, "tipo": "buraco", "severidade": "media", "lat": -8.0410, "lng": -34.9050, "endereco": "Av. Agamenon Magalhães, 2000 - Espinheiro", "descricao": "Buraco médio na faixa da direita.", "data": "2026-04-09" },
+  { "id": 10, "tipo": "calcada", "severidade": "baixa", "lat": -8.0580, "lng": -34.8820, "endereco": "R. João Pessoa, 300 - Boa Vista", "descricao": "Calçada com desnível irregular.", "data": "2026-04-10" },
+  { "id": 11, "tipo": "sinalizacao", "severidade": "alta", "lat": -8.0660, "lng": -34.8780, "endereco": "Viaduto do DETRAN - Afogados", "descricao": "Semáforo apagado em cruzamento movimentado.", "data": "2026-04-10" },
+  { "id": 12, "tipo": "buraco", "severidade": "baixa", "lat": -8.0350, "lng": -34.9010, "endereco": "R. Benfica, 500 - Madalena", "descricao": "Trinca no asfalto em expansão.", "data": "2026-04-11" },
+  { "id": 13, "tipo": "alagamento", "severidade": "alta", "lat": -8.0750, "lng": -34.9300, "endereco": "Av. Mascarenhas de Morais, 3100 - Imbiribeira", "descricao": "Área de risco de alagamento recorrente.", "data": "2026-04-11" },
+  { "id": 14, "tipo": "calcada", "severidade": "alta", "lat": -8.0500, "lng": -34.8800, "endereco": "R. Visconde de Jequitinhonha, 150 - Boa Viagem", "descricao": "Calçada completamente destruída, impossível para cadeirantes.", "data": "2026-04-12" },
+  { "id": 15, "tipo": "buraco", "severidade": "media", "lat": -8.0800, "lng": -34.9050, "endereco": "Av. Recife, 4500 - Ibura", "descricao": "Buraco na entrada do bairro.", "data": "2026-04-12" }
+]
