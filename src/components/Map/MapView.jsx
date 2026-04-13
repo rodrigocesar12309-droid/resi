@@ -1,3 +1,5 @@
+// Responsável: Timóteo
+
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet'
 import { useEffect } from 'react'
 import { useOccurrenceContext } from '../../context/OccurrenceContext'
