@@ -5,39 +5,48 @@ import DashboardPanel from '../components/Dashboard/DashboardPanel'
 import OccurrenceList from '../components/OccurrenceList/OccurrenceList'
 import styles from './Dashboard.module.css'
 
-/**
- * Página principal do RiseUp.
- * Layout: Header + área principal (mapa + sidebar)
- */
 export default function Dashboard() {
   return (
     <OccurrenceProvider>
-      <div className={styles.layout}>
-
-        {/* Header */}
+      <div className={styles.page}>
         <header className={styles.header}>
           <div className={styles.logo}>
-            <span className={styles.logoIcon}>🚧</span>
-            <span className={styles.logoText}>RiseUp</span>
-            <span className={styles.logoSub}>Irregularidades Viárias · Recife</span>
+            <span className={styles.logoIcon}>
+              <img src="./img/logo.png" alt="Logo Sentinela Civil" />
+            </span>
+
+            <div className={styles.brandText}>
+              <span className={styles.logoText}>Sentinela Civil</span>
+              <span className={styles.logoSub}>Vigilância Urbana</span>
+            </div>
           </div>
-          <FilterBar />
         </header>
 
-        {/* Corpo principal */}
-        <main className={styles.main}>
-
-          {/* Mapa (área central) */}
-          <section className={styles.mapArea}>
-            <MapView />
+        <main className={styles.content}>
+          <section className={styles.hero}>
+            <h1 className={styles.heroTitle}>Mapa de Ocorrências</h1>
+            <p className={styles.heroText}>
+              Acompanhe problemas urbanos na sua região
+            </p>
           </section>
 
-          {/* Sidebar (painel + lista) */}
-          <aside className={styles.sidebar}>
-            <DashboardPanel />
-            <OccurrenceList />
-          </aside>
+          <section className={styles.grid}>
+            <div className={styles.mapColumn}>
+              <MapView />
+            </div>
 
+            <aside className={styles.sideColumn}>
+              <DashboardPanel />
+            </aside>
+          </section>
+
+          <section className={styles.filtersSection}>
+            <FilterBar />
+          </section>
+
+          <section className={styles.listSection}>
+            <OccurrenceList />
+          </section>
         </main>
       </div>
     </OccurrenceProvider>

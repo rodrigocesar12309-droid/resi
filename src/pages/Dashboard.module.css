@@ -1,95 +1,137 @@
-.layout {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  width: 100vw;
-  overflow: hidden;
+.page {
+  min-height: 100vh;
+  background: #f3f4f6;
 }
 
 .header {
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: var(--header-height);
-  padding: 0 20px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  flex-shrink: 0;
-  z-index: 10;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
   gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .logoIcon {
-  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoIcon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
 }
 
 .logoText {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--color-accent);
-  letter-spacing: -0.5px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .logoSub {
-  font-size: 12px;
-  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  color: #475569;
 }
 
-.main {
-  display: flex;
-  flex: 1;
-  overflow: hidden;
+.content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
 }
 
-.mapArea {
-  flex: 1;
-  position: relative;
-  overflow: hidden;
+.hero {
+  margin-bottom: 24px;
 }
 
-.sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
+.heroTitle {
+  margin: 0 0 8px;
+  font-size: 2.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.heroText {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #475569;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+
+.mapColumn {
+  min-width: 0;
+}
+
+.sideColumn {
   display: flex;
   flex-direction: column;
-  background: var(--color-surface);
-  border-left: 1px solid var(--color-border);
-  overflow: hidden;
+  gap: 24px;
 }
 
-/* Responsivo: mobile */
+.filtersSection {
+  margin-bottom: 24px;
+}
+
+.listSection {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .header {
-    flex-wrap: wrap;
     height: auto;
-    padding: 10px;
-    gap: 8px;
+    padding: 14px 16px;
+  }
+
+  .logoText {
+    font-size: 1.35rem;
   }
 
   .logoSub {
-    display: none;
+    font-size: 0.82rem;
   }
 
-  .main {
-    flex-direction: column;
+  .content {
+    padding: 20px 16px 36px;
   }
 
-  .mapArea {
-    height: 50vh;
-    flex: none;
+  .heroTitle {
+    font-size: 1.7rem;
   }
 
-  .sidebar {
-    width: 100%;
-    flex: 1;
-    border-left: none;
-    border-top: 1px solid var(--color-border);
+  .heroText {
+    font-size: 0.95rem;
   }
 }

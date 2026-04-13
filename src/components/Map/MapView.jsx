@@ -5,83 +5,133 @@ import styles from './MapView.module.css'
 
 const RECIFE_CENTER = [-8.0476, -34.8770]
 
-// Cores por severidade
 const severidadeColor = {
   alta: '#ef4444',
   media: '#f59e0b',
   baixa: '#22c55e',
 }
 
-// Move o mapa para o pin selecionado
 function FlyToSelected({ occurrences, selectedId }) {
   const map = useMap()
+
   useEffect(() => {
     if (!selectedId) return
     const occ = occurrences.find((o) => o.id === selectedId)
     if (occ) map.flyTo([occ.lat, occ.lng], 16, { duration: 0.8 })
   }, [selectedId, occurrences, map])
+
   return null
 }
 
-/**
- * Componente do mapa interativo.
- * Responsável: Timóteo
- * Exibe os pins das ocorrências com cores por severidade.
- * Ao clicar em um pin, abre popup com detalhes.
- */
+function formatSeverityLabel(severidade) {
+  if (severidade === 'alta') return 'Alta'
+  if (severidade === 'media') return 'Média'
+  if (severidade === 'baixa') return 'Baixa'
+  return severidade
+}
+
+function formatTypeLabel(tipo) {
+  if (!tipo) return 'Ocorrência'
+  return tipo.charAt(0).toUpperCase() + tipo.slice(1)
+}
+
 export default function MapView() {
   const { filtered, occurrences, selectedId, setSelectedId } = useOccurrenceContext()
 
   return (
-    <div className={styles.wrapper}>
-      <MapContainer
-        center={RECIFE_CENTER}
-        zoom={13}
-        className={styles.map}
-        zoomControl={true}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-
-        <FlyToSelected occurrences={occurrences} selectedId={selectedId} />
-
-        {filtered.map((occ) => (
-          <CircleMarker
-            key={occ.id}
-            center={[occ.lat, occ.lng]}
-            radius={selectedId === occ.id ? 12 : 8}
-            pathOptions={{
-              color: severidadeColor[occ.severidade],
-              fillColor: severidadeColor[occ.severidade],
-              fillOpacity: 0.85,
-              weight: selectedId === occ.id ? 3 : 2,
-            }}
-            eventHandlers={{ click: () => setSelectedId(occ.id) }}
-          >
-            <Popup>
-              {/* TODO (Timóteo): Estilizar este popup conforme design da Victoria */}
-              <div className={styles.popup}>
-                <strong>{occ.tipo.toUpperCase()}</strong>
-                <span className={styles.badge} style={{ background: severidadeColor[occ.severidade] }}>
-                  {occ.severidade}
-                </span>
-                <p>{occ.endereco}</p>
-                <p className={styles.desc}>{occ.descricao}</p>
-                <small>{new Date(occ.data).toLocaleDateString('pt-BR')}</small>
-              </div>
-            </Popup>
-          </CircleMarker>
-        ))}
-      </MapContainer>
-
-      {/* Legenda */}
-      <div className={styles.legend}>
-        <span style={{ color: '#ef4444' }}>● Alta</span>
-        <span style={{ color: '#f59e0b' }}>● Média</span>
-        <span style={{ color: '#22c55e' }}>● Baixa</span>
+    <section className={styles.card}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>Mapa Interativo</h2>
       </div>
-    </div>
+
+      <div className={styles.mapShell}>
+        <MapContainer
+          center={RECIFE_CENTER}
+          zoom={13}
+          className={styles.map}
+          zoomControl={true}
+        >
+          <TileLayer
+            attribution='&copy; OpenStreetMap'
+            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          />
+
+          <FlyToSelected occurrences={occurrences} selectedId={selectedId} />
+
+          {filtered.map((occ) => {
+            const color = severidadeColor[occ.severidade] || '#64748b'
+            const isSelected = selectedId === occ.id
+
+            return (
+              <CircleMarker
+                key={occ.id}
+                center={[occ.lat, occ.lng]}
+                radius={isSelected ? 10 : 8}
+                pathOptions={{
+                  color: '#ffffff',
+                  fillColor: color,
+                  fillOpacity: 0.95,
+                  weight: isSelected ? 4 : 3,
+                }}
+                eventHandlers={{
+                  click: () => setSelectedId(occ.id),
+                }}
+              >
+                <Popup className={styles.leafletPopup}>
+                  <div className={styles.popup}>
+                    <div className={styles.popupTop}>
+                      <span className={styles.popupType}>
+                        {formatTypeLabel(occ.tipo)}
+                      </span>
+                      <span
+                        className={styles.badge}
+                        style={{ backgroundColor: color }}
+                      >
+                        {formatSeverityLabel(occ.severidade)}
+                      </span>
+                    </div>
+
+                    <p className={styles.popupAddress}>{occ.endereco}</p>
+
+                    {occ.descricao && (
+                      <p className={styles.desc}>{occ.descricao}</p>
+                    )}
+
+                    <small className={styles.popupDate}>
+                      {new Date(occ.data).toLocaleDateString('pt-BR')}
+                    </small>
+                  </div>
+                </Popup>
+              </CircleMarker>
+            )
+          })}
+        </MapContainer>
+
+        <div className={styles.legend}>
+          <div className={styles.legendTitle}>Severidade</div>
+          <div className={styles.legendItem}>
+            <span
+              className={styles.legendDot}
+              style={{ backgroundColor: '#ef4444' }}
+            />
+            Alta
+          </div>
+          <div className={styles.legendItem}>
+            <span
+              className={styles.legendDot}
+              style={{ backgroundColor: '#f59e0b' }}
+            />
+            Média
+          </div>
+          <div className={styles.legendItem}>
+            <span
+              className={styles.legendDot}
+              style={{ backgroundColor: '#22c55e' }}
+            />
+            Baixa
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

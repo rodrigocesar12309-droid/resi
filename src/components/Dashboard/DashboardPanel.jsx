@@ -25,7 +25,7 @@ export default function DashboardPanel() {
 
   return (
     <div className={styles.panel}>
-      <h3 className={styles.title}>Indicadores</h3>
+      <h3 className={styles.title}>Estatísticas</h3>
 
       {/* Total geral */}
       <div className={styles.totalCard}>
