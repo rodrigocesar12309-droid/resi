@@ -1,59 +1,59 @@
 import { useOccurrenceContext } from '../../context/OccurrenceContext'
 import styles from './FilterBar.module.css'
 
-const TIPOS = ['todos', 'buraco', 'sinalizacao', 'alagamento', 'calcada']
-const SEVERIDADES = ['todos', 'alta', 'media', 'baixa']
-const ORDENACOES = [
-  { value: 'data', label: 'Mais recente' },
-  { value: 'severidade', label: 'Severidade' },
-  { value: 'tipo', label: 'Tipo' },
-]
-
-/**
- * Barra de filtros global.
- * Responsável: Taywan
- * Controla filtros de tipo, severidade e ordenação via Context.
- */
 export default function FilterBar() {
-  const { filters, setFilters, sortBy, setSortBy, filtered } = useOccurrenceContext()
+  const { filters, setFilters, sortBy, setSortBy, searchTerm, setSearchTerm, filtered } = useOccurrenceContext()
 
   return (
-    <div className={styles.bar}>
-      <div className={styles.group}>
-        <label>Tipo</label>
-        <select
-          value={filters.tipo}
-          onChange={(e) => setFilters((f) => ({ ...f, tipo: e.target.value }))}
-        >
-          {TIPOS.map((t) => (
-            <option key={t} value={t}>{t === 'todos' ? 'Todos os tipos' : t.charAt(0).toUpperCase() + t.slice(1)}</option>
-          ))}
-        </select>
+    <div className={styles.container}>
+      
+      {/* NOVA BARRA DE PESQUISA */}
+      <div className={styles.searchWrapper}>
+        <input 
+          type="text" 
+          placeholder="Pesquisar por título, descrição ou rua..." 
+          className={styles.searchInput}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
       </div>
 
-      <div className={styles.group}>
-        <label>Severidade</label>
-        <select
-          value={filters.severidade}
-          onChange={(e) => setFilters((f) => ({ ...f, severidade: e.target.value }))}
-        >
-          {SEVERIDADES.map((s) => (
-            <option key={s} value={s}>{s === 'todos' ? 'Todas' : s.charAt(0).toUpperCase() + s.slice(1)}</option>
-          ))}
-        </select>
+      <div className={styles.filterGrid}>
+        <div className={styles.field}>
+          <label>Tipo</label>
+          <select className={styles.select} value={filters.tipo} onChange={(e) => setFilters(f => ({...f, tipo: e.target.value}))}>
+            <option value="todos">Todos</option>
+            <option value="buraco">Buracos</option>
+            <option value="sinalizacao">Sinalização</option>
+            <option value="alagamento">Alagamento</option>
+            <option value="calcada">Calçadas</option>
+            <option value="outros">Outros</option>
+          </select>
+        </div>
+
+        <div className={styles.field}>
+          <label>Urgência</label>
+          <select className={styles.select} value={filters.nivel} onChange={(e) => setFilters(f => ({...f, nivel: e.target.value}))}>
+            <option value="todos">Todos os níveis</option>
+            <option value="alta">Alta</option>
+            <option value="media">Média</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+
+        <div className={styles.field}>
+          <label>Ordenar por Rua</label>
+          <select className={styles.select} value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <option value="recentes">Mais Recentes</option>
+            <option value="antigos">Mais Antigos</option>
+            <option value="rua-az">Nome da Rua (A - Z)</option>
+            <option value="rua-za">Nome da Rua (Z - A)</option>
+          </select>
+        </div>
       </div>
 
-      <div className={styles.group}>
-        <label>Ordenar</label>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          {ORDENACOES.map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
-      </div>
-
-      <div className={styles.count}>
-        <span>{filtered.length}</span> ocorrência{filtered.length !== 1 ? 's' : ''}
+      <div className={styles.info}>
+        Total: <strong>{filtered.length}</strong> ocorrências encontradas
       </div>
     </div>
   )

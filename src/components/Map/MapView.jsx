@@ -53,10 +53,11 @@ export default function MapView() {
           className={styles.map}
           zoomControl={true}
         >
+          {/* ✅ CORREÇÃO AQUI */}
           <TileLayer
-            attribution='&copy; OpenStreetMap'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+  attribution='&copy; OpenStreetMap contributors'
+  url="https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png"
+/>
 
           <FlyToSelected occurrences={occurrences} selectedId={selectedId} />
 
