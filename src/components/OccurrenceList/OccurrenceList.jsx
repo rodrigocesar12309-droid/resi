@@ -1,14 +1,19 @@
 import { useOccurrenceContext } from '../../context/OccurrenceContext'
 import styles from './OccurrenceList.module.css'
 
-const severidadeColor = { alta: '#ef4444', media: '#f59e0b', baixa: '#22c55e' }
-const tipoEmoji = { buraco: '🕳️', sinalizacao: '🚦', alagamento: '💧', calcada: '🧱' }
+const severidadeColor = {
+  alta: '#ef4444',
+  media: '#f59e0b',
+  baixa: '#22c55e'
+}
 
-/**
- * Lista de ocorrências com ordenação.
- * Responsável: Wictor
- * Ao clicar em um item, destaca o pin correspondente no mapa.
- */
+const tipoEmoji = {
+  buraco: '🕳️',
+  sinalizacao: '🚦',
+  alagamento: '💧',
+  calcada: '🧱'
+}
+
 export default function OccurrenceList() {
   const { filtered, loading, selectedId, setSelectedId } = useOccurrenceContext()
 
@@ -23,6 +28,7 @@ export default function OccurrenceList() {
   return (
     <div className={styles.list}>
       <p className={styles.header}>Ocorrências ({filtered.length})</p>
+
       <div className={styles.items}>
         {filtered.map((occ) => (
           <div
@@ -30,10 +36,14 @@ export default function OccurrenceList() {
             className={`${styles.item} ${selectedId === occ.id ? styles.active : ''}`}
             onClick={() => setSelectedId(occ.id === selectedId ? null : occ.id)}
           >
-            <span className={styles.emoji}>{tipoEmoji[occ.tipo] || '📍'}</span>
+            <span className={styles.emoji}>
+              {tipoEmoji[occ.tipo] || '📍'}
+            </span>
             <div className={styles.info}>
               <div className={styles.row}>
-                <span className={styles.tipo}>{occ.tipo.charAt(0).toUpperCase() + occ.tipo.slice(1)}</span>
+                <span className={styles.tipo}>
+                  {occ.tipo.charAt(0).toUpperCase() + occ.tipo.slice(1)}
+                </span>
                 <span
                   className={styles.badge}
                   style={{ background: severidadeColor[occ.severidade] }}
@@ -42,7 +52,9 @@ export default function OccurrenceList() {
                 </span>
               </div>
               <p className={styles.endereco}>{occ.endereco}</p>
-              <p className={styles.data}>{new Date(occ.data).toLocaleDateString('pt-BR')}</p>
+              <p className={styles.data}>
+                {new Date(occ.data).toLocaleDateString('pt-BR')}
+              </p>
             </div>
           </div>
         ))}
